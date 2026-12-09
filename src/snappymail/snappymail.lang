@@ -1,0 +1,137 @@
+# ============================================================
+# Multilingual file for the SnappyMail TOS 7 Docker application.
+# File name MUST be: snappymail.lang
+# 26 languages per guide 8.5.1. Sections not translated are filled
+# with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# ============================================================
+
+[zh-cn]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail 是运行在您的 TerraMaster NAS 上的 Web 邮件客户端，全部在单个容器内。基于官方 djmaze/snappymail 容器镜像打包（AGPL-3.0）。它不是邮件服务器：需要另行提供 IMAP/SMTP 邮件服务器，邮件域在管理面板（?admin）中配置。管理员密码在首次启动时随机生成，保存在应用数据文件夹的 data/_data_/_default_/admin_password.txt 中；登录后请更改。设置和联系人保存在应用数据文件夹中，无需外部数据库。邮件凭据通过明文 HTTP 传输：请仅在可信局域网中使用，切勿暴露到互联网。首次下载约 93 MB。"
+
+[zh-hk]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail 是運行在您的 TerraMaster NAS 上的 Web 郵件用戶端，全部在單個容器內。基於官方 djmaze/snappymail 容器映像打包（AGPL-3.0）。它不是郵件伺服器：需要另行提供 IMAP/SMTP 郵件伺服器，郵件網域在管理面板（?admin）中設定。管理員密碼在首次啟動時隨機產生，儲存在應用程式資料夾的 data/_data_/_default_/admin_password.txt 中；登入後請更改。設定和聯絡人儲存在應用程式資料夾中，無需外部資料庫。郵件憑證透過明文 HTTP 傳輸：請僅在可信區域網路中使用，切勿暴露到網際網路。首次下載約 93 MB。"
+
+[en-us]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail is a webmail client on your TerraMaster NAS, in a single container. Packaged from the official djmaze/snappymail container image (AGPL-3.0). It is not a mail server: a separate IMAP/SMTP mail server is required, and mail domains are configured in the admin panel (?admin). The admin password is generated randomly on first start and saved in the app data folder as data/_data_/_default_/admin_password.txt; change it after logging in. Settings and contacts stay in the app data folder; no external database is needed. Mail credentials pass over plain HTTP: trusted LAN only, never expose it to the internet. First download about 93 MB."
+
+[ko-kr]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail은 TerraMaster NAS에서 단일 컨테이너로 실행되는 웹메일 클라이언트입니다. 공식 djmaze/snappymail 컨테이너 이미지(AGPL-3.0)로 패키징되었습니다. 메일 서버가 아니므로 별도의 IMAP/SMTP 메일 서버가 필요하며, 메일 도메인은 관리자 패널(?admin)에서 구성합니다. 관리자 비밀번호는 첫 시작 시 무작위로 생성되어 앱 데이터 폴더의 data/_data_/_default_/admin_password.txt에 저장됩니다. 로그인 후 변경하십시오. 설정과 연락처는 앱 데이터 폴더에 저장되며 외부 데이터베이스가 필요하지 않습니다. 메일 자격 증명이 평문 HTTP로 전송되므로 신뢰할 수 있는 LAN에서만 사용하고 인터넷에 노출하지 마십시오. 첫 다운로드는 약 93 MB입니다."
+
+[ja-jp]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail は TerraMaster NAS 上の単一コンテナで動く Web メールクライアントです。公式 djmaze/snappymail コンテナイメージ（AGPL-3.0）でパッケージングされています。メールサーバではないため、別途 IMAP/SMTP メールサーバが必要で、メールドメインは管理パネル（?admin）で設定します。管理者パスワードは初回起動時にランダム生成され、アプリのデータフォルダ内の data/_data_/_default_/admin_password.txt に保存されます。ログイン後に変更してください。設定と連絡先はアプリのデータフォルダに保存され、外部データベースは不要です。メールの認証情報が平文 HTTP で流れるため、信頼できる LAN 内でのみ使用し、インターネットに公開しないでください。初回ダウンロードは約 93 MB です。"
+
+[de-de]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail ist ein Webmail-Client auf Ihrem TerraMaster NAS in einem einzigen Container. Gepackt aus dem offiziellen djmaze/snappymail-Container-Image (AGPL-3.0). Es ist kein Mailserver: Ein separater IMAP/SMTP-Mailserver ist erforderlich, und Mail-Domains werden im Admin-Panel (?admin) konfiguriert. Das Admin-Passwort wird beim ersten Start zufällig erzeugt und im App-Datenordner als data/_data_/_default_/admin_password.txt gespeichert; ändern Sie es nach der Anmeldung. Einstellungen und Kontakte bleiben im App-Datenordner; keine externe Datenbank nötig. Mail-Zugangsdaten laufen über unverschlüsseltes HTTP: nur im vertrauenswürdigen LAN verwenden, niemals dem Internet aussetzen. Erster Download etwa 93 MB."
+
+[fr-fr]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail est un client de messagerie web sur votre NAS TerraMaster, dans un seul conteneur. Packagé à partir de l'image de conteneur officielle djmaze/snappymail (AGPL-3.0). Ce n'est pas un serveur de messagerie : un serveur IMAP/SMTP séparé est requis, et les domaines de messagerie se configurent dans le panneau d'administration (?admin). Le mot de passe administrateur est généré aléatoirement au premier démarrage et enregistré dans le dossier de données de l'application sous data/_data_/_default_/admin_password.txt ; changez-le après connexion. Les réglages et contacts restent dans le dossier de données ; aucune base externe n'est requise. Les identifiants de messagerie passent en HTTP en clair : réseau local de confiance uniquement, ne l'exposez jamais à Internet. Premier téléchargement d'environ 93 Mo."
+
+[it-it]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail è un client di webmail sul tuo NAS TerraMaster, in un singolo container. Pacchettizzato dall'immagine container ufficiale djmaze/snappymail (AGPL-3.0). Non è un server di posta: serve un server IMAP/SMTP separato e i domini di posta si configurano nel pannello di amministrazione (?admin). La password di amministrazione viene generata casualmente al primo avvio e salvata nella cartella dati dell'app come data/_data_/_default_/admin_password.txt; cambiala dopo l'accesso. Impostazioni e contatti restano nella cartella dati; non serve un database esterno. Le credenziali di posta passano su HTTP in chiaro: solo LAN fidata, non esporlo mai a Internet. Primo download circa 93 MB."
+
+[es-es]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail es un cliente de correo web en tu NAS TerraMaster, en un solo contenedor. Empaquetado desde la imagen de contenedor oficial djmaze/snappymail (AGPL-3.0). No es un servidor de correo: se requiere un servidor IMAP/SMTP independiente y los dominios de correo se configuran en el panel de administración (?admin). La contraseña de administrador se genera aleatoriamente en el primer arranque y se guarda en la carpeta de datos de la app como data/_data_/_default_/admin_password.txt; cámbiala después de iniciar sesión. Los ajustes y contactos se quedan en la carpeta de datos; no se necesita una base de datos externa. Las credenciales de correo pasan por HTTP sin cifrar: solo en una LAN de confianza, nunca lo expongas a Internet. Primera descarga de unos 93 MB."
+
+[hu-hu]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "A SnappyMail egy webmail kliens a TerraMaster NAS-án, egyetlen konténerben. A hivatalos djmaze/snappymail konténerképből csomagolva (AGPL-3.0). Nem levelezőszerver: külön IMAP/SMTP levelezőszerver szükséges, a levelezési domaineket pedig az adminisztrációs felületen (?admin) kell beállítani. Az adminisztrátori jelszó az első indításkor véletlenszerűen generálódik, és az alkalmazás adatmappájában data/_data_/_default_/admin_password.txt néven mentődik; bejelentkezés után változtassa meg. A beállítások és névjegyek az alkalmazás adatmappájában maradnak; nincs szükség külső adatbázisra. A levelezési hitelesítő adatok titkosítatlan HTTP-n haladnak: csak megbízható LAN-on használja, soha ne tegye ki az internetnek. Az első letöltés körülbelül 93 MB."
+
+[pl-pl]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail to klient poczty internetowej na Twoim NAS-ie TerraMaster, w jednym kontenerze. Spakowane z oficjalnego obrazu kontenera djmaze/snappymail (AGPL-3.0). Nie jest to serwer poczty: wymagany jest osobny serwer IMAP/SMTP, a domeny pocztowe konfiguruje się w panelu administracyjnym (?admin). Hasło administratora jest generowane losowo przy pierwszym uruchomieniu i zapisywane w folderze danych aplikacji jako data/_data_/_default_/admin_password.txt; zmień je po zalogowaniu. Ustawienia i kontakty pozostają w folderze danych aplikacji; nie jest potrzebna zewnętrzna baza danych. Dane logowania do poczty przechodzą przez zwykłe HTTP: tylko zaufana sieć LAN, nigdy nie wystawiaj na internet. Pierwsze pobranie około 93 MB."
+
+[tr-tr]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail, TerraMaster NAS'ınızda tek bir kapsayıcıda çalışan bir web posta istemcisidir. Resmi djmaze/snappymail kapsayıcı görüntüsünden paketlenmiştir (AGPL-3.0). Bir posta sunucusu değildir: ayrı bir IMAP/SMTP posta sunucusu gerekir ve posta alan adları yönetim panelinde (?admin) yapılandırılır. Yönetici parolası ilk başlatmada rastgele oluşturulur ve uygulama veri klasöründe data/_data_/_default_/admin_password.txt olarak kaydedilir; giriş yaptıktan sonra değiştirin. Ayarlar ve kişiler uygulama veri klasöründe kalır; harici veritabanı gerekmez. Posta kimlik bilgileri düz HTTP üzerinden geçer: yalnızca güvenilir LAN'da kullanın, asla internete açmayın. İlk indirme yaklaşık 93 MB."
+
+[ru-ru]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail — это клиент веб-почты на вашем NAS TerraMaster в одном контейнере. Упаковано из официального образа контейнера djmaze/snappymail (AGPL-3.0). Это не почтовый сервер: требуется отдельный сервер IMAP/SMTP, а почтовые домены настраиваются в панели администратора (?admin). Пароль администратора генерируется случайно при первом запуске и сохраняется в папке данных приложения как data/_data_/_default_/admin_password.txt; смените его после входа. Настройки и контакты хранятся в папке данных приложения; внешняя база данных не нужна. Учётные данные почты передаются по обычному HTTP: только доверенная локальная сеть, никогда не открывайте доступ из интернета. Первая загрузка около 93 МБ."
+
+[pt-pt]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "O SnappyMail é um cliente de webmail no seu NAS TerraMaster, num único contentor. Empacotado a partir da imagem de contentor oficial djmaze/snappymail (AGPL-3.0). Não é um servidor de correio: é necessário um servidor IMAP/SMTP separado e os domínios de correio são configurados no painel de administração (?admin). A palavra-passe de administrador é gerada aleatoriamente no primeiro arranque e guardada na pasta de dados da aplicação como data/_data_/_default_/admin_password.txt; altere-a depois de iniciar sessão. As definições e os contactos ficam na pasta de dados da aplicação; não é necessária uma base de dados externa. As credenciais de correio passam por HTTP simples: apenas numa LAN de confiança, nunca o exponha à internet. Primeira transferência de cerca de 93 MB."
+
+[cs-cz]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail je klient webmailu na vašem NAS TerraMaster v jediném kontejneru. Zabaleno z oficiálního obrazu kontejneru djmaze/snappymail (AGPL-3.0). Není to poštovní server: je vyžadován samostatný server IMAP/SMTP a poštovní domény se konfigurují v administračním panelu (?admin). Heslo správce se při prvním spuštění vygeneruje náhodně a uloží se do datové složky aplikace jako data/_data_/_default_/admin_password.txt; po přihlášení je změňte. Nastavení a kontakty zůstávají v datové složce aplikace; není potřeba externí databáze. Přihlašovací údaje k poště procházejí přes prosté HTTP: pouze důvěryhodná LAN, nikdy nevystavujte internetu. První stažení asi 93 MB."
+
+[da-dk]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail er en webmailklient på din TerraMaster NAS i én container. Pakket fra det officielle djmaze/snappymail-containerimage (AGPL-3.0). Det er ikke en mailserver: En separat IMAP/SMTP-mailserver er påkrævet, og maildomæner konfigureres i adminpanelet (?admin). Administratoradgangskoden genereres tilfældigt ved første start og gemmes i appens datamappe som data/_data_/_default_/admin_password.txt; skift den efter login. Indstillinger og kontakter bliver i appens datamappe; ingen ekstern database er nødvendig. Mailoplysninger sendes over almindelig HTTP: kun på et betroet LAN, udsæt det aldrig for internettet. Første download ca. 93 MB."
+
+[nl-nl]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail is een webmailclient op uw TerraMaster NAS, in één container. Verpakt vanuit de officiële djmaze/snappymail-containerimage (AGPL-3.0). Het is geen mailserver: een aparte IMAP/SMTP-mailserver is vereist en maildomeinen worden geconfigureerd in het beheerpaneel (?admin). Het beheerderswachtwoord wordt bij de eerste start willekeurig gegenereerd en opgeslagen in de app-datamap als data/_data_/_default_/admin_password.txt; wijzig het na het inloggen. Instellingen en contacten blijven in de app-datamap; geen externe database nodig. Mailgegevens gaan over gewoon HTTP: alleen op een vertrouwd LAN, stel het nooit bloot aan internet. Eerste download ongeveer 93 MB."
+
+[nb-no]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail er en webmailklient på din TerraMaster NAS, i én container. Pakket fra det offisielle djmaze/snappymail-containerbildet (AGPL-3.0). Det er ikke en e-postserver: En separat IMAP/SMTP-e-postserver kreves, og e-postdomener konfigureres i adminpanelet (?admin). Administratorpassordet genereres tilfeldig ved første oppstart og lagres i appens datamappe som data/_data_/_default_/admin_password.txt; endre det etter innlogging. Innstillinger og kontakter blir i appens datamappe; ingen ekstern database er nødvendig. E-postlegitimasjon sendes over vanlig HTTP: kun på et pålitelig LAN, aldri eksponer det for internett. Første nedlasting ca. 93 MB."
+
+[sv-se]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail är en webmailklient på din TerraMaster NAS, i en enda container. Paketerad från den officiella djmaze/snappymail-containerbilden (AGPL-3.0). Det är inte en e-postserver: En separat IMAP/SMTP-e-postserver krävs, och e-postdomäner konfigureras i adminpanelen (?admin). Administratörslösenordet genereras slumpmässigt vid första starten och sparas i appens datamapp som data/_data_/_default_/admin_password.txt; ändra det efter inloggning. Inställningar och kontakter stannar i appens datamapp; ingen extern databas behövs. E-postuppgifter skickas över vanlig HTTP: endast på ett betrott LAN, exponera det aldrig mot internet. Första nedladdning cirka 93 MB."
+
+[el-gr]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "Το SnappyMail είναι ένα πρόγραμμα-πελάτης webmail στο NAS TerraMaster σας, σε ένα μόνο κοντέινερ. Συσκευασμένο από την επίσημη εικόνα κοντέινερ djmaze/snappymail (AGPL-3.0). Δεν είναι διακομιστής αλληλογραφίας: απαιτείται ξεχωριστός διακομιστής IMAP/SMTP και οι τομείς αλληλογραφίας ρυθμίζονται στον πίνακα διαχείρισης (?admin). Ο κωδικός διαχειριστή δημιουργείται τυχαία κατά την πρώτη εκκίνηση και αποθηκεύεται στον φάκελο δεδομένων της εφαρμογής ως data/_data_/_default_/admin_password.txt· αλλάξτε τον μετά τη σύνδεση. Οι ρυθμίσεις και οι επαφές παραμένουν στον φάκελο δεδομένων της εφαρμογής· δεν χρειάζεται εξωτερική βάση δεδομένων. Τα διαπιστευτήρια αλληλογραφίας περνούν μέσω απλού HTTP: μόνο σε αξιόπιστο LAN, μην το εκθέτετε ποτέ στο διαδίκτυο. Πρώτη λήψη περίπου 93 MB."
+
+[ro-ro]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail este un client de webmail pe NAS-ul dvs. TerraMaster, într-un singur container. Împachetat din imaginea oficială de container djmaze/snappymail (AGPL-3.0). Nu este un server de e-mail: este necesar un server IMAP/SMTP separat, iar domeniile de e-mail se configurează în panoul de administrare (?admin). Parola de administrator este generată aleatoriu la prima pornire și salvată în folderul de date al aplicației ca data/_data_/_default_/admin_password.txt; schimbați-o după autentificare. Setările și contactele rămân în folderul de date al aplicației; nu este necesară o bază de date externă. Credențialele de e-mail trec prin HTTP simplu: doar în LAN de încredere, nu îl expuneți niciodată la internet. Prima descărcare aproximativ 93 MB."
+
+[th-th]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail เป็นไคลเอนต์เว็บเมลบน NAS TerraMaster ของคุณ ในคอนเทนเนอร์เดียว แพ็กเกจจากอิมเมจคอนเทนเนอร์อย่างเป็นทางการ djmaze/snappymail (AGPL-3.0) ไม่ใช่เซิร์ฟเวอร์อีเมล: ต้องมีเซิร์ฟเวอร์ IMAP/SMTP แยกต่างหาก และโดเมนอีเมลกำหนดค่าในแผงผู้ดูแลระบบ (?admin) รหัสผ่านผู้ดูแลระบบจะถูกสร้างแบบสุ่มเมื่อเริ่มครั้งแรกและบันทึกในโฟลเดอร์ข้อมูลแอปเป็น data/_data_/_default_/admin_password.txt โปรดเปลี่ยนหลังจากเข้าสู่ระบบ การตั้งค่าและรายชื่อติดต่ออยู่ในโฟลเดอร์ข้อมูลแอป ไม่ต้องใช้ฐานข้อมูลภายนอก ข้อมูลรับรองอีเมลผ่าน HTTP ธรรมดา: ใช้เฉพาะใน LAN ที่เชื่อถือได้เท่านั้น อย่าเปิดสู่อินเทอร์เน็ตเด็ดขาด ดาวน์โหลดครั้งแรกประมาณ 93 MB"
+
+[vi-vn]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail là một ứng dụng webmail trên NAS TerraMaster của bạn, trong một container duy nhất. Đóng gói từ image container chính thức djmaze/snappymail (AGPL-3.0). Đây không phải là máy chủ thư: cần một máy chủ IMAP/SMTP riêng, và các miền thư được cấu hình trong bảng quản trị (?admin). Mật khẩu quản trị được tạo ngẫu nhiên khi khởi động lần đầu và lưu trong thư mục dữ liệu ứng dụng dưới dạng data/_data_/_default_/admin_password.txt; hãy đổi sau khi đăng nhập. Cài đặt và danh bạ nằm trong thư mục dữ liệu ứng dụng; không cần cơ sở dữ liệu bên ngoài. Thông tin đăng nhập thư đi qua HTTP thuần: chỉ dùng trong LAN tin cậy, không bao giờ phơi bày ra internet. Lần tải đầu tiên khoảng 93 MB."
+
+[id-id]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail adalah klien webmail di NAS TerraMaster Anda, dalam satu kontainer. Dikemas dari image kontainer resmi djmaze/snappymail (AGPL-3.0). Ini bukan server email: diperlukan server IMAP/SMTP terpisah, dan domain email dikonfigurasi di panel admin (?admin). Kata sandi admin dibuat secara acak pada awal pertama dan disimpan di folder data aplikasi sebagai data/_data_/_default_/admin_password.txt; ubahlah setelah masuk. Pengaturan dan kontak tetap di folder data aplikasi; tidak perlu database eksternal. Kredensial email melewati HTTP biasa: hanya di LAN tepercaya, jangan pernah mengeksposnya ke internet. Unduhan pertama sekitar 93 MB."
+
+[ar-sa]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail هو عميل بريد ويب على جهاز TerraMaster NAS الخاص بك، في حاوية واحدة. مُعبأ من صورة الحاوية الرسمية djmaze/snappymail (AGPL-3.0). إنه ليس خادم بريد: يلزم خادم IMAP/SMTP منفصل، وتُهيأ نطاقات البريد في لوحة الإدارة (?admin). تُنشأ كلمة مرور المسؤول عشوائيًا عند أول تشغيل وتُحفظ في مجلد بيانات التطبيق باسم data/_data_/_default_/admin_password.txt؛ غيّرها بعد تسجيل الدخول. تبقى الإعدادات وجهات الاتصال في مجلد بيانات التطبيق؛ لا حاجة لقاعدة بيانات خارجية. تمر بيانات اعتماد البريد عبر HTTP عادي: استخدمه فقط على شبكة محلية موثوقة، ولا تعرّضه للإنترنت أبدًا. التنزيل الأول حوالي 93 ميغابايت."
+
+[he-il]
+name = "SnappyMail"
+auth = "__PUBLISHER__"
+descript = "SnappyMail הוא לקוח דואר אינטרנט ב-NAS TerraMaster שלך, במכולה אחת. ארוז מתמונת המכולה הרשמית djmaze/snappymail (AGPL-3.0). זה אינו שרת דואר: נדרש שרת IMAP/SMTP נפרד, ודומייני הדואר מוגדרים בלוח הניהול (?admin). סיסמת המנהל נוצרת באקראי בהפעלה הראשונה ונשמרת בתיקיית נתוני האפליקציה כ-data/_data_/_default_/admin_password.txt; שנה אותה לאחר הכניסה. ההגדרות ואנשי הקשר נשארים בתיקיית נתוני האפליקציה; אין צורך במסד נתונים חיצוני. פרטי הכניסה לדואר עוברים ב-HTTP רגיל: רק ברשת מקומית מהימנה, לעולם אל תחשוף לאינטרנט. הורדה ראשונה כ-93 MB."

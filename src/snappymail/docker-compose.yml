@@ -1,0 +1,66 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # Official SnappyMail image (djmaze/snappymail on
+    # Docker Hub, the author's own image),
+    # version-pinned to v3.3.0 for amd64 and arm64
+    # (verified from the registry manifest list),
+    # not latest.
+    image: djmaze/snappymail:v3.3.0
+    container_name: __APP_ID__
+    restart: unless-stopped
+    volumes:
+      # /var/lib/snappymail is the image's declared
+      # data volume (APP_DATA_FOLDER_PATH): config,
+      # domains, contacts and the generated admin
+      # password live there. Mounting the TOS data
+      # folder there keeps them across restarts and
+      # upgrades, and the first-start admin password
+      # is readable by the user as
+      # data/_data_/_default_/admin_password.txt
+      # inside the app data folder (verified live).
+      # An empty folder is safe: the entrypoint
+      # creates the default configuration and the
+      # random admin password on first start.
+      - /Volume1/DockerAppData/__APP_ID__/data:/var/lib/snappymail
+    # Webmail port only (8888 inside the container,
+    # nginx + php-fpm). The image also exposes
+    # php-fpm on 9000; it is not published.
+    ports:
+      - "18167:8888"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      # The image defaults SECURE_COOKIES=true, which
+      # sets session.cookie_secure=On; browsers do not
+      # send such cookies over the plain-HTTP
+      # connection this TOS app serves, so login would
+      # not stick. Disabled here for the LAN-only
+      # plain-HTTP deployment disclosed in the .lang.
+      - SECURE_COOKIES=false
+    # SnappyMail is a webmail client, not a mail
+    # server: a separate IMAP/SMTP mail server (and
+    # domain configuration in the admin panel) is
+    # required before anyone can log in to a mailbox.
+    # No credential is packaged: the admin password
+    # is generated randomly on first start into the
+    # data folder (see above). Mail credentials pass
+    # over plain HTTP, so use it only on a trusted
+    # LAN and never expose it to the internet (see
+    # the .lang, disclosed in all 26 languages).
+    healthcheck:
+      # The image ships no healthcheck of its own,
+      # so the compose probes the webmail page with
+      # the image's curl. Verified live: exit 0
+      # against the running server, exit 1 against
+      # a wrong port.
+      test: ["CMD-SHELL", "curl -fsS -m 5 http://127.0.0.1:8888/ > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+x-app-meta:
+  web:
+    port: 18167
+    protocol: http
