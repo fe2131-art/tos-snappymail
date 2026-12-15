@@ -10,19 +10,25 @@ services:
     image: djmaze/snappymail:v3.3.0
     container_name: __APP_ID__
     restart: unless-stopped
+    # V1 fix 2026-12-14: the image declares no User.
+    # Runs as 1000:1000; the TOS installer chowns the
+    # data folder to this user. Boot check must confirm
+    # the nginx + php-fpm stack starts unprivileged
+    # (nginx runtime dirs are image-owned).
+    user: "1000:1000"
+    # /var/lib/snappymail is the image's declared
+    # data volume (APP_DATA_FOLDER_PATH): config,
+    # domains, contacts and the generated admin
+    # password live there. Mounting the TOS data
+    # folder there keeps them across restarts and
+    # upgrades, and the first-start admin password
+    # is readable by the user as
+    # data/_data_/_default_/admin_password.txt
+    # inside the app data folder (verified live).
+    # An empty folder is safe: the entrypoint
+    # creates the default configuration and the
+    # random admin password on first start.
     volumes:
-      # /var/lib/snappymail is the image's declared
-      # data volume (APP_DATA_FOLDER_PATH): config,
-      # domains, contacts and the generated admin
-      # password live there. Mounting the TOS data
-      # folder there keeps them across restarts and
-      # upgrades, and the first-start admin password
-      # is readable by the user as
-      # data/_data_/_default_/admin_password.txt
-      # inside the app data folder (verified live).
-      # An empty folder is safe: the entrypoint
-      # creates the default configuration and the
-      # random admin password on first start.
       - /Volume1/DockerAppData/__APP_ID__/data:/var/lib/snappymail
     # Webmail port only (8888 inside the container,
     # nginx + php-fpm). The image also exposes
