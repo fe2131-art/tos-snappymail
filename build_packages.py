@@ -3,7 +3,7 @@
 import gzip, hashlib, io, json, re, tarfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
-KEY = 'snappymail'; APP_ID = 'snappymail-fe2131art'; VERSION = '3.3.0-1'
+KEY = 'snappymail'; APP_ID = 'snappymail-fe2131art'; VERSION = '3.3.0-2'
 HOST_PORT = 18167; PUBLISHER = 'fe2131-art'
 HELP_URL = 'https://github.com/the-djmaze/snappymail'; OFFICIAL_URL = 'https://snappymail.eu/'
 CATEGORY = 'Utilities'
