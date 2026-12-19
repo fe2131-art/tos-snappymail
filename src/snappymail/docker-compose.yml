@@ -10,12 +10,150 @@ services:
     image: djmaze/snappymail:v3.3.0
     container_name: __APP_ID__
     restart: unless-stopped
-    # V1 fix 2026-12-14: the image declares no User.
-    # Runs as 1000:1000; the TOS installer chowns the
-    # data folder to this user. Boot check must confirm
-    # the nginx + php-fpm stack starts unprivileged
-    # (nginx runtime dirs are image-owned).
-    user: "1000:1000"
+    # D18 fix 2026-12-19 (-2): the app files are 82:82
+    # (www-data), mode 440/550, so uid 1000 can only
+    # read the PHP code as a member of group 82.
+    # Runs as 1000:82; the TOS installer chowns the
+    # data folder to this user. The upstream entrypoint
+    # dies as uid 1000 (it seds root-owned configs,
+    # chowns the data folder and su's to www-data),
+    # so this inline entrypoint replaces it: it copies
+    # the configs to /tmp, edits the copies, generates
+    # the first-run config as uid 1000 directly and
+    # starts supervisord with pidfile and program logs
+    # under /tmp (see hidden_files/scripts-wave120/
+    # fixdesign-snappymail-d18.md). No chown, no su,
+    # no root anywhere. Boot-checked 32/32 as uid 1000.
+    user: "1000:82"
+    # Inline entrypoint (boot-checked runtime text).
+    # Compose unescapes $$ to $ when the container starts.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        #!/bin/sh
+        # SnappyMail 3.3.0-2 inline entrypoint (compose entrypoint, /bin/sh -c).
+        # Runs as uid 1000 (compose user "1000:82"). Replaces the upstream
+        # entrypoint, which dies as uid 1000 at its first root-only step (D18).
+        # Runtime text (single $$). When embedding into compose, escape $$ as $$$$
+        # (GOFF -2 precedent: apply_goff_v2.py).
+        set -eu
+        export HOME=/tmp
+        UPLOAD_MAX_SIZE=$${UPLOAD_MAX_SIZE:-25M}
+        MEMORY_LIMIT=$${MEMORY_LIMIT:-128M}
+
+        # 1. Configs: image originals are root-owned; copy them to /tmp and edit
+        #    the copies. Nothing under the image's root-owned paths is ever written.
+        mkdir -p /tmp/smconf
+        cp /etc/nginx/nginx.conf /tmp/smconf/nginx.conf
+        cp /etc/nginx/fastcgi_params /tmp/smconf/fastcgi_params
+        cp /usr/local/etc/php-fpm.d/php-fpm.conf /tmp/smconf/php-fpm.conf
+        cp /supervisor.conf /tmp/smconf/supervisor.conf
+        cp /listener.php /tmp/smconf/listener.php
+        # nginx's compiled-in default error log is <prefix>/logs/error.log; it is
+        # opened before the config's error_log takes effect. Give the -p prefix a
+        # writable logs/ dir so startup stays silent.
+        mkdir -p /tmp/smconf/logs
+        if ! ip a | grep 'inet6 ' > /dev/null; then
+            echo "[INFO] ipv6 is disabled. Configuring nginx to not listen on ipv6"
+            sed -i '/listen \[::\]:/d' /tmp/smconf/nginx.conf
+        fi
+        sed -i "s/<UPLOAD_MAX_SIZE>/$$UPLOAD_MAX_SIZE/g" /tmp/smconf/php-fpm.conf /tmp/smconf/nginx.conf
+        sed -i "s/<MEMORY_LIMIT>/$$MEMORY_LIMIT/g" /tmp/smconf/php-fpm.conf
+        # NOTE: no `user` directive is added to nginx.conf. nginx ignores it when
+        # the master runs as non-root ("makes sense only if the master process runs
+        # with super-user privileges"), and workers then simply inherit the master's
+        # uid:gid (1000:82), which can read the 440/550 www-data-owned app files.
+        # php-fpm pool: uid 1000, group 82 (no setuid to www-data is possible).
+        sed -i 's/^user = www-data/user = 1000/' /tmp/smconf/php-fpm.conf
+        sed -i 's/^listen.owner = www-data/listen.owner = 1000/' /tmp/smconf/php-fpm.conf
+        sed -i 's/^listen.group = www-data/listen.group = 82/' /tmp/smconf/php-fpm.conf
+        # php-fpm pid file: default /usr/local/var/run is root-owned; move to /tmp.
+        { echo '[global]'; echo 'pid = /tmp/php-fpm.pid'; tail -n +2 /tmp/smconf/php-fpm.conf; } > /tmp/smconf/php-fpm.conf.tmp
+        mv /tmp/smconf/php-fpm.conf.tmp /tmp/smconf/php-fpm.conf
+        # supervisord: drop user=root (cannot setuid to root as uid 1000); point
+        # nginx at the copied config and the listener at the copied listener.php.
+        sed -i '/^user=root$$/d' /tmp/smconf/supervisor.conf
+        sed -i 's|nginx -c /etc/nginx/nginx.conf|nginx -c /tmp/smconf/nginx.conf -p /tmp/smconf/|' /tmp/smconf/supervisor.conf
+        sed -i 's|command=php /listener.php|command=php /tmp/smconf/listener.php|' /tmp/smconf/supervisor.conf
+        # NOTE: php-fpm must be told which pool config to use (-y). Without it,
+        # php-fpm loads the image default, which includes the image's own pool file
+        # with un-substituted <UPLOAD_MAX_SIZE>/<MEMORY_LIMIT> placeholders:
+        # uploads fall back to PHP defaults and the log fills with
+        # 'Invalid "memory_limit" setting' warnings (found in run 4).
+        sed -i 's|command=php-fpm -F|command=php-fpm -F -y /tmp/smconf/php-fpm.conf|' /tmp/smconf/supervisor.conf
+        # supervisord's stdout/stderr logfiles point at /dev/stdout and /dev/stderr.
+        # Re-opening /dev/stdout by path performs an inode permission check, and the
+        # container's stdout (pipe or file) is root-owned, so a uid-1000 supervisord
+        # fails to spawn every program with EACCES ("unknown error making
+        # dispatchers"). This is a general kernel rule, not a harness artifact:
+        # verified on the host that even `echo >> /dev/stdout` fails as uid 1000.
+        # Redirect the program logs to container-local /tmp files instead.
+        sed -i '/\[program:nginx\]/,/^\[program:php-fpm\]/ s|stdout_logfile=/dev/stdout|stdout_logfile=/tmp/smconf/nginx.stdout.log|' /tmp/smconf/supervisor.conf
+        sed -i '/\[program:nginx\]/,/^\[program:php-fpm\]/ s|stderr_logfile=/dev/stderr|stderr_logfile=/tmp/smconf/nginx.stderr.log|' /tmp/smconf/supervisor.conf
+        sed -i '/\[program:php-fpm\]/,/^\[eventlistener\]/ s|stdout_logfile=/dev/stdout|stdout_logfile=/tmp/smconf/php-fpm.stdout.log|' /tmp/smconf/supervisor.conf
+        sed -i '/\[program:php-fpm\]/,/^\[eventlistener\]/ s|stderr_logfile=/dev/stderr|stderr_logfile=/tmp/smconf/php-fpm.stderr.log|' /tmp/smconf/supervisor.conf
+        # listener.php kills supervisord via its pidfile; the pidfile moves to /tmp
+        # because /run is root-owned.
+        sed -i 's|/run/supervisord.pid|/tmp/supervisord.pid|' /tmp/smconf/listener.php
+
+        echo "[INFO] Snappymail version: $$( ls /snappymail/snappymail/v )"
+
+        # 2. Data folder: the TOS volume, already uid 1000 (compose user 1000:82).
+        #    Upstream chown -R www-data + chmod 550/750 is skipped: chown as uid
+        #    1000 is EPERM (D18 failure #2) and root-ownership seeding is V1.
+        #    SECURE_COOKIES stays false in compose, so no cookies.ini write is needed.
+
+        # 3. First-run config, as uid 1000 directly (no su: busybox su is not setuid
+        #    and fails as non-root, D18 failure #3). The process is a www-data group
+        #    member (compose user 1000:82), so it can read the 440/550 app files.
+        SNAPPYMAIL_CONFIG_FILE=/var/lib/snappymail/_data_/_default_/configs/application.ini
+        if [ ! -f "$$SNAPPYMAIL_CONFIG_FILE" ]; then
+            echo "[INFO] Creating default Snappymail configuration: $$SNAPPYMAIL_CONFIG_FILE"
+            EXITCODE=
+            php /snappymail/index.php > /tmp/out || EXITCODE=$$?
+            if [ -n "$$EXITCODE" ]; then
+                cat /tmp/out
+                exit "$$EXITCODE"
+            fi
+        fi
+
+        echo "[INFO] Overriding values in snappymail configuration: $$SNAPPYMAIL_CONFIG_FILE"
+        sed '/^\; Enable logging/{
+        N
+        s/enable = Off/enable = On/
+        }' -i $$SNAPPYMAIL_CONFIG_FILE
+        sed 's/^filename = .*/filename = "stderr"/' -i $$SNAPPYMAIL_CONFIG_FILE
+        sed 's/^write_on_error_only = .*/write_on_error_only = Off/' -i $$SNAPPYMAIL_CONFIG_FILE
+        sed 's/^write_on_php_error_only = .*/write_on_php_error_only = On/' -i $$SNAPPYMAIL_CONFIG_FILE
+        sed 's/^auth_logging = .*/auth_logging = On/' -i $$SNAPPYMAIL_CONFIG_FILE
+        sed 's/^auth_logging_filename = .*/auth_logging_filename = "auth.log"/' -i $$SNAPPYMAIL_CONFIG_FILE
+        sed 's/^auth_logging_format = .*/auth_logging_format = "[{date:Y-m-d H:i:s}] Auth failed: ip={request:ip} user={imap:login} host={imap:host} port={imap:port}"/' -i $$SNAPPYMAIL_CONFIG_FILE
+        sed 's/^auth_syslog = .*/auth_syslog = Off/' -i $$SNAPPYMAIL_CONFIG_FILE
+
+        (
+            while ! nc -vz -w 1 127.0.0.1 8888 > /dev/null 2>&1; do echo "[INFO] Checking whether nginx is alive"; sleep 1; done
+            while ! nc -vz -w 1 127.0.0.1 9000 > /dev/null 2>&1; do echo "[INFO] Checking whether php-fpm is alive"; sleep 1; done
+            SNAPPYMAIL_ADMIN_PASSWORD_FILE=/var/lib/snappymail/_data_/_default_/admin_password.txt
+            if [ ! -f "$$SNAPPYMAIL_ADMIN_PASSWORD_FILE" ]; then
+                echo "[INFO] Creating Snappymail admin password file: $$SNAPPYMAIL_ADMIN_PASSWORD_FILE"
+                # Bounded retry: nginx may accept TCP before php-fpm workers are ready.
+                i=0
+                while [ "$$i" -lt 10 ]; do
+                    if curl -fsS 'http://127.0.0.1:8888/?/AdminAppData/0/12345/' > /dev/null 2>&1; then
+                        break
+                    fi
+                    i=$$((i + 1))
+                    sleep 1
+                done
+                echo "[INFO] Snappymail Admin Panel ready at http://localhost:8888/?admin. Login using password in $$SNAPPYMAIL_ADMIN_PASSWORD_FILE"
+            fi
+            curl -fsS 'http://127.0.0.1:8888/' > /dev/null
+            echo "[INFO] Snappymail ready at http://localhost:8888/"
+        ) &
+
+        # RUN !
+        exec /usr/bin/supervisord -c /tmp/smconf/supervisor.conf --pidfile /tmp/supervisord.pid
     # /var/lib/snappymail is the image's declared
     # data volume (APP_DATA_FOLDER_PATH): config,
     # domains, contacts and the generated admin
